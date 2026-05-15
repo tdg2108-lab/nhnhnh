@@ -1,0 +1,17 @@
+﻿body {
+    background-color: white;
+}
+
+#newlevel11 {
+    background-color: white;
+}
+
+    #newlevel button {
+        padding: 15px 30px;
+        font-size: 20px;
+        background-color: #28a745;
+        color: white;
+        border: none;
+        cursor: pointer;
+        border-radius: 5px;
+    }

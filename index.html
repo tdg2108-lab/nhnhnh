@@ -1,0 +1,279 @@
+﻿<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <link href="Style.css" rel="stylesheet">
+    <link href="JavaScript.js" rel="javaScript.js" />
+    <script src="JavaScript.js"></script>
+</head>
+
+<body>
+    <div id="loader">
+        <div class="loader-text" style="color:white">welcome to isreal</div>
+    </div>
+
+
+    <header>
+        <ul class="nav-links">
+            <li><a href="#" onclick="showPage('home'); return false;">דף הבית</a></li>
+            <li><a href="#" onclick="showPage('history'); return false;">היסטוריית המלחמות של מדינת ישראל</a></li>
+            <li><a herf="#" onclick="showPage('jeru'); return false; " style="cursor: pointer"> עיר הבירה של ישראל וההיסטוריה שלה </a></li>
+        </ul>
+    </header>
+
+    <div id="home-page" class="page active" style="display: block;">
+
+        <center>
+            <div class="title-container">
+                <div class="title">
+                    <div id="title1" style="color: rgba(165, 180, 252, 0.7);">ערים עיקריות בישראל</div>
+                </div>
+            </div>
+        </center>
+        <div class="cards-container">
+            <div class="card" style="margin-top: 30px;">
+                <h3>Petah Tikva</h3>
+                <p>
+                    The imaginary city
+                </p>
+                <button id="newlevel2" onclick="goToNextPage2()">about petah tikva</button>
+
+            </div>
+
+            <div class="card" style="margin-top: 30px;">
+                <h3>Jerusalem</h3>
+                <p>The capital of the State of Israel</p>
+                <button id="newlevel" onclick="goToNextPage()">about jerusalem</button>
+            </div>
+
+            <div class="card" style="margin-top: 30px;">
+                <h3>tel aviv</h3>
+                <p>The city of Israel</p>
+                <button id="newlevel" onclick="goToNextPage3()">about tel aviv</button>
+            </div>
+            <div class="card" style="margin-top: 30px;">
+                <h3> Eilat</h3>
+                <p>Tourist and resort city</p>
+                <button id="newlevel" onclick="goToNextPage5()">about Eilat</button>
+            </div>
+
+
+            <div class="card" style="margin-top: 30px;">
+                <h3>Rishon LeZion</h3>
+                <p>theres no a lot to say</p>
+                <button id="newlevel" onclick="goToNextPage6()">about Rizon leZion</button>
+            </div>
+
+        </div>
+
+        <style>
+            table {
+                width: 60%;
+                border-collapse: collapse;
+                margin: 20px auto;
+                font-family: sans-serif;
+            }
+
+            th, td {
+                border: 1px solid #ccc;
+                padding: 12px;
+                text-align: center;
+            }
+
+            th {
+                color: #000000;
+            }
+
+            tr:nth-child(even) {
+                color: #ffffff;
+            }
+        </style>
+
+
+        <h1 style="text-align: center; margin-right: 500px;">top 3 citys in isreal</h1>
+        <div id="container" style="margin-right: 500px;"></div>
+
+
+    </div>
+
+    <div id="history-page" class="page" style="display: none;">
+
+
+        <h1 style="color: white; text-align: center; margin-top: 150px;">   היסטוריית המלחמות של מדינת ישראל</h1>
+        <p style="color: white; text-align: center;">YEP YEP TPE</p>
+
+
+        <div class="cards-container">
+
+
+            <div class=" card">
+                <h1> Israel's War of Independence</h1>
+
+                <button id="newlevel" onclick="history4()"> about Israel's War of Independence</button>
+            </div>
+
+            <div class=" card">
+                <h1>Six-Day War</h1>
+
+                <button id="newlevel" onclick="history3()"> about Six-Day War</button>
+            </div>
+
+            <div class=" card">
+                <h1>about Yom Kippur War</h1>
+
+                <button id="newlevel" onclick="history2()"> about Yom Kippur War</button>
+            </div>
+
+            <div class=" card">
+                <h1>  First Lebanon War</h1>
+
+                <button id="newlevel" onclick="history()"> about First Lebanon War</button>
+            </div>
+        </div>
+    </div>
+    <div id="jeru-page" class="page" style="display: none;">
+
+
+        <h1 style="color: white; text-align: center; margin-top: 150px;">   היסטוריית המלחמות של מדינת ישראל</h1>
+        <p style="color: white; text-align: center;">YEP YEP TPE</p>
+
+
+
+
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <script>
+
+        // השורה הזו מוצאת את ה-loader בתוך ה-HTML ושומרת אותו במשתנה
+        const loader = document.getElementById('loader');
+
+        // אנו מקשיבים לאירוע 'load' - זה קורה כשכל התמונות, הסקריפטים והעיצובים נטענו סופית
+        window.addEventListener('load', () => {
+
+            // setTimeout מאפשר לנו להוסיף השהייה מלאכותית
+            setTimeout(() => {
+                if (loader) {
+                    loader.style.opacity = '0'; // משנה את השקיפות ל-0 (האנימציה מה-CSS תהפוך את זה לחלק)
+
+                    // מחכים עוד חצי שנייה (זמן האנימציה) ואז מעלימים לגמרי מהתצוגה
+                    setTimeout(() => {
+                        loader.style.display = 'none'; // מוציא את האלמנט מהדף כדי שלא יפריע ללחוץ על כפתורים
+                    }, 500);
+                }
+            }, 1200); // 1.2 שניות של המתנה כדי שהמשתמש יספיק לראות את הטקסט
+        });
+
+        function showPage(pageId) {
+
+            const home = document.getElementById('home-page');
+            const history = document.getElementById('history-page');
+
+            if (pageId === 'history') {
+                home.style.display = 'none';
+                history.style.display = 'block';
+            } else if (pageId === 'home') {
+                home.style.display = 'block';
+                history.style.display = 'none';
+            } else  {
+
+                home.style.display = 'none';
+                history.style.display = 'none';
+                jeru.style.display = 'block'
+            }
+
+        }
+    </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <script>
+
+        const data = [
+            { name: "בסביבות המיליון", city: "ירושלים" },
+            { name: "בסביבות 500 אלף", city: "תל אביב יפו" },
+            { name: " לבסיבות 300 אלף", city: "חיפה" },
+
+        ];
+
+        const container = document.getElementById('container');
+        const table = document.createElement('table');
+
+
+        const headerRow = document.createElement('tr');
+        const keys = Object.keys(data[0]);
+        keys.forEach(key => {
+            const th = document.createElement('th');
+
+            if (key === 'name') th.textContent = ' מספר האנשים בעיר';
+
+            else if (key === 'city') th.textContent = 'שם העיר';
+            headerRow.appendChild(th);
+        });
+
+        table.appendChild(headerRow);
+
+
+        data.forEach(item => {
+            const row = document.createElement('tr');
+            Object.values(item).forEach(val => {
+                const td = document.createElement('td');
+                td.textContent = val;
+                row.appendChild(td);
+            });
+            table.appendChild(row);
+        });
+
+        container.appendChild(table);
+    </script>
+
+
+    <div id="זכויותשמורות">כל הזכויות שמורות לvertexpearl</div>
+
+</body>
+</html>
